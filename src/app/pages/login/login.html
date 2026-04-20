@@ -1,1 +1,44 @@
-<p>login works!</p>
+<div class="login-container">
+  <mat-card class="login-card">
+    <h2>Connexion</h2>
+
+    <form class="form" [formGroup]="loginForm" (ngSubmit)="login()">
+      <!-- Email -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" />
+
+        @if (loginForm.get('email')?.hasError('required')) {
+          <mat-error>Email requis</mat-error>
+        }
+
+        @if (loginForm.get('email')?.hasError('email')) {
+          <mat-error>Email invalide</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Password -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Mot de passe</mat-label>
+        <input matInput type="password" formControlName="password" />
+
+        @if (loginForm.get('password')?.hasError('required')) {
+          <mat-error>Mot de passe requis</mat-error>
+        }
+        @if (loginForm.get('password')?.hasError('minlength')) {
+          <mat-error >
+            6 caractères minimum
+          </mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Button -->
+      <button 
+      mat-raised-button color="primary"
+       type="submit" 
+       [disabled]="loginForm.invalid">
+        Se connecter
+      </button>
+    </form>
+  </mat-card>
+</div>
